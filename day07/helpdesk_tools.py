@@ -59,9 +59,20 @@ TOOLS = [
             "required": ["claim_id"],
         },
     },
-    # TODO 1: add a second tool description for create_ticket.
-    #     It needs three text inputs: member_id (like M-204), category, and summary. All are required.
-    #     In the description, say when to use it: "when the member asks to raise or open a ticket".
+    {
+        "name": "create_ticket",
+        "description": "Open a support ticket for the member. Use this only when the member asks to raise or open a ticket. "
+                       "A human must approve it before it is saved, so only call it when the member has clearly asked for a ticket.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "member_id": {"type": "string", "description": "Member ID, like M-204"},
+                "category": {"type": "string", "description": "One of CLAIMS, BENEFITS, BILLING, ID_CARD or OTHER"},
+                "summary": {"type": "string", "description": "One short sentence describing the issue"},
+            },
+            "required": ["member_id", "category", "summary"],
+        },
+    },
 ]
 
 
@@ -70,9 +81,9 @@ def run_tool(name, tool_input, approve):
     if name == "get_claim_status":
         return get_claim_status(**tool_input)
     if name == "create_ticket":
-        # TODO 2: only create the ticket if approve(tool_input) returns True.
-        #     Otherwise return {"result": "The member did not approve. No ticket was created."}
-        raise NotImplementedError("Finish TODO 2")
+        if approve(tool_input):
+            return create_ticket(**tool_input)
+        return {"result": "The member did not approve. No ticket was created."}
     return {"error": f"Unknown tool {name}"}
 
 
