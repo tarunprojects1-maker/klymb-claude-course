@@ -9,3 +9,13 @@ ticket,My ID card has the wrong date of birth.,ID_CARD
 ticket,Claim CLM-1003 shows paid but the clinic got nothing.,CLAIMS
 ticket,Do I need approval before my CT scan?,BENEFITS
 ticket,Can you book me a taxi?,OTHER
+policy,Does my plan cover physiotherapy?,30
+policy,How much is the copay for a generic drug?,10
+policy,How much is the copay for a specialist visit?,50
+policy,Is pet care covered?,not covered
+policy,Can I order a replacement ID card online?,online
+ticket,My claim was denied and I want to appeal it.,CLAIMS
+ticket,My pharmacy rejected my card at the counter.,ID_CARD
+ticket,Why was my premium charged on the 3rd?,BILLING
+policy,Does Acme cover eye glasses?,don't know
+policy,Does Acme cover dental implants?,don't know
